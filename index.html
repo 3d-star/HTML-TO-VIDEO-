@@ -1,123 +1,137 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rush Render Studio — HTML to Video</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HTML to Video — Rush Protocols Winter Series</title>
 <style>
-:root{color-scheme:dark;--bg:#090910;--panel:#141420;--line:#29293a;--muted:#a4a4b8;--accent:#9b6cff;--accent2:#c5a8ff}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#261744 0,transparent 42%),var(--bg);color:#f7f5ff;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-main{max-width:1100px;margin:auto;padding:24px 16px 48px}.head{text-align:center;margin:8px 0 24px}.brand{font-size:12px;letter-spacing:.25em;color:var(--accent2);font-weight:800}.head h1{font-size:clamp(27px,5vw,44px);margin:8px 0 4px}.head p{color:var(--muted);margin:0}
-.layout{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel{background:rgba(20,20,32,.94);border:1px solid var(--line);border-radius:18px;padding:16px;min-width:0}.panel h2{font-size:16px;margin:0 0 12px}
-textarea{width:100%;min-height:330px;resize:vertical;background:#08080f;color:#e9e4ff;border:1px solid #343348;border-radius:12px;padding:13px;font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;outline:none}
-textarea:focus{border-color:var(--accent)}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}
-button,.filelabel{border:0;border-radius:10px;padding:11px 15px;background:var(--accent);color:white;font-weight:750;cursor:pointer}.secondary{background:#29283a;color:#eee}.danger{background:#512a39}
-.previewWrap{background:#05050a;border:1px solid var(--line);border-radius:12px;overflow:hidden;aspect-ratio:16/9}.previewWrap iframe{width:100%;height:100%;border:0;background:white}
-.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
-label{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}select,input{width:100%;padding:10px;border-radius:9px;border:1px solid #38384c;background:#0b0b13;color:white}
-.export{width:100%;margin-top:14px;padding:14px;font-size:15px}.status{margin-top:12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;color:var(--muted);font-size:13px;min-height:42px;overflow-wrap:anywhere}
-.progress{height:7px;background:#29283a;border-radius:20px;overflow:hidden;margin-top:9px}.bar{height:100%;width:0;background:linear-gradient(90deg,#8150e8,#c7a6ff);transition:width .2s}
-.note{font-size:12px;color:var(--muted);margin-top:12px}.wide{grid-column:1/-1}.hidden{display:none}
-@media(max-width:760px){.layout{grid-template-columns:1fr}.wide{grid-column:auto}textarea{min-height:240px}.panel{padding:13px}}
-</style>
-</head>
-<body>
-<main>
-<header class="head"><div class="brand">RUSH PROTOCOLS ESPORTS PRESENTS</div><h1>RENDER STUDIO</h1><p>Paste HTML. Preview it. Export WebM or MP4.</p></header>
-<div class="layout">
-<section class="panel">
-<h2>01 / HTML animation code</h2>
-<textarea id="code" spellcheck="false" placeholder="Paste your complete HTML document here..."></textarea>
-<div class="actions">
-<button id="previewBtn">Preview animation</button>
-<button class="secondary" id="sampleBtn">Load sample</button>
-<label class="filelabel secondary" for="fileInput">Open .html file</label><input id="fileInput" class="hidden" type="file" accept=".html,.htm,text/html">
-</div>
-<p class="note">Paste a complete HTML document, including its CSS and JavaScript. For best results, keep assets embedded or use publicly accessible HTTPS assets.</p>
+:root{color-scheme:dark;--bg:#080911;--panel:#141624;--line:#30334a;--purple:#a77aff;--mint:#8df2d0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#20153c,#080911 55%);color:#f8f6ff;font:15px system-ui,Arial,sans-serif}
+main{max-width:980px;margin:auto;padding:20px 14px 40px}.head{text-align:center;margin:5px 0 18px}.eyebrow{font-size:11px;letter-spacing:.28em;color:#c3a7ff;font-weight:800}.head h1{font-size:clamp(24px,5vw,38px);margin:7px 0}.head p{color:#b9b5ca;margin:0;font-size:13px}
+.grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);gap:14px}.panel{background:#131522;border:1px solid var(--line);border-radius:16px;padding:13px;min-width:0}.panel h2{font-size:14px;margin:0 0 10px;letter-spacing:.04em}
+.preview{width:min(100%,360px);margin:auto;aspect-ratio:9/16;background:#05060b;border:1px solid #3a3554;border-radius:13px;overflow:hidden;box-shadow:0 0 40px #8955ff25}.preview canvas{width:100%;height:100%;display:block}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}label{font-size:11px;color:#b9b5ca;display:block;margin-bottom:4px}select,input{width:100%;padding:10px;border-radius:9px;background:#090b14;color:white;border:1px solid #3b3d53}
+button{border:0;border-radius:10px;padding:12px;background:linear-gradient(100deg,#8050d9,#b17aff);color:#fff;font-weight:800;cursor:pointer}button.secondary{background:#292b3d}button:disabled{opacity:.5}.buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.buttons .export{grid-column:1/-1}
+.status{font-size:12px;color:#c5c1d2;background:#0a0c15;border:1px solid var(--line);padding:10px;border-radius:9px;margin-top:10px;min-height:40px}.bar{height:5px;background:#292b3d;border-radius:8px;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8c5bea,#a5f5db)}
+.small{font-size:11px;line-height:1.5;color:#a9a6ba;margin:9px 0 0}.timeline{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.chip{font-size:10px;border:1px solid #42415b;border-radius:20px;padding:4px 7px;color:#c9c2dc}
+audio{width:100%;margin-top:10px;height:34px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.preview{width:min(100%,330px)}}
+</style></head>
+<body><main>
+<header class="head"><div class="eyebrow">RUSH PROTOCOLS ESPORTS</div><h1>WINTER SERIES VIDEO STUDIO</h1><p>Voiceover-led animated reel • 9:16 • MP4 + WebM</p></header>
+<div class="grid">
+<section class="panel"><h2>01 / LIVE ANIMATION PREVIEW</h2><div class="preview"><canvas id="stage" width="1080" height="1920"></canvas></div>
+<div class="timeline"><span class="chip">Map motion</span><span class="chip">Character reveals</span><span class="chip">Kinetic titles</span><span class="chip">SFX</span></div>
+<audio id="voice" controls preload="auto" src="voiceover.mp3"></audio>
 </section>
-<section class="panel">
-<h2>02 / Live preview</h2>
-<div class="previewWrap"><iframe id="preview" sandbox="allow-scripts allow-same-origin" title="HTML animation preview"></iframe></div>
+<section class="panel"><h2>02 / EXPORT SETTINGS</h2>
 <div class="controls">
-<div><label for="duration">Duration (seconds)</label><input id="duration" type="number" min="1" max="30" value="8"></div>
-<div><label for="fps">Frame rate</label><select id="fps"><option>15</option><option selected>24</option><option>30</option></select></div>
-<div><label for="resolution">Resolution</label><select id="resolution"><option value="1280x720">720p</option><option value="1920x1080" selected>1080p</option></select></div>
-<div><label for="format">Video format</label><select id="format"><option value="webm">WebM</option><option value="mp4">MP4</option></select></div>
+<div><label>Resolution</label><select id="res"><option value="720">720 × 1280</option><option value="1080" selected>1080 × 1920</option></select></div>
+<div><label>FPS</label><select id="fps"><option>24</option><option selected>30</option></select></div>
+<div><label>Format</label><select id="format"><option value="mp4" selected>MP4</option><option value="webm">WebM</option></select></div>
+<div><label>Voiceover</label><select id="audioOn"><option value="yes" selected>Include audio + SFX</option><option value="no">Video only</option></select></div>
 </div>
-<button class="export" id="exportBtn">Export video</button>
-<div class="status" id="status">Ready. Preview your HTML before exporting.<div class="progress"><div class="bar" id="bar"></div></div></div>
-<p class="note">Rendering happens in your browser. MP4 conversion uses FFmpeg.wasm and may take time or run out of memory on some phones. Keep this tab open while exporting.</p>
-</section>
-<section class="panel wide">
-<h2>How it works</h2>
-<p class="note">This is a browser-based starter tool. It captures the preview into a WebM recording, then converts that recording to MP4 when MP4 is selected. Browser support, memory and animation complexity affect the result. Some advanced CSS effects, WebGL/canvas scenes, external fonts, cross-origin images and audio may not capture perfectly.</p>
+<div class="buttons"><button id="play">▶ Preview from start</button><button id="stop" class="secondary">■ Stop</button><button id="export" class="export">EXPORT VIDEO</button></div>
+<div class="status" id="status">Ready. Tap Preview from start to watch the full animation with voiceover.<div class="bar"><i id="progress"></i></div></div>
+<p class="small">Rendering happens on your device. Keep this page open and prevent your phone from sleeping during export. MP4 conversion can be slow or memory-heavy on mobile; if it fails, export WebM first.</p>
 </section>
 </div>
+<section class="panel" style="margin-top:14px"><h2>SCENE PLAN</h2><p class="small">0–6s: Underdog hook • 6–14s: Free entry + opportunity • 14–22s: ₹5K Winter Series reveal • 22–28s: Two WW tournaments • 28–36s: Top 3 → ₹4K semi-finals + sponsorship consideration • 36–46.44s: Follow, SPONSOR comment, Discord and WhatsApp CTA.</p></section>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 <script type="module">
-import { FFmpeg } from 'https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/esm/index.js';
-import { toBlobURL } from 'https://cdn.jsdelivr.net/npm/@ffmpeg/util@0.12.2/dist/esm/index.js';
-
-const $=id=>document.getElementById(id);
-const code=$('code'), frame=$('preview'), status=$('status'), bar=$('bar');
-const sample=`<!doctype html>
-<html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>
-*{box-sizing:border-box}body{margin:0;height:100vh;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 45%,#332052,#090910 68%);font-family:Arial,sans-serif;color:white}
-.card{text-align:center;animation:enter 1s ease both}.mark{width:100px;height:100px;margin:0 auto 22px;border:2px solid #b58aff;border-radius:28px;display:grid;place-items:center;font-size:36px;font-weight:900;box-shadow:0 0 50px #8b54ff66;animation:pulse 2s ease-in-out infinite}.eyebrow{letter-spacing:.35em;color:#c8aaff;font-size:12px}.title{font-size:clamp(30px,7vw,64px);font-weight:950;letter-spacing:.04em;margin:12px 0}.sub{color:#c9c1d8;letter-spacing:.2em;font-size:13px}@keyframes enter{from{opacity:0;transform:translateY(35px) scale(.96)}to{opacity:1;transform:none}}@keyframes pulse{50%{transform:scale(1.06);box-shadow:0 0 75px #8b54ff99}}
-</style></head><body><div class="card"><div class="mark">RP</div><div class="eyebrow">RUSH PROTOCOLS ESPORTS</div><div class="title">WINTER SERIES</div><div class="sub">BORN TO COMPETE</div></div></body></html>`;
-$('sampleBtn').onclick=()=>{code.value=sample;loadPreview()};
-$('fileInput').onchange=async e=>{const f=e.target.files[0];if(f){code.value=await f.text();loadPreview()}};
-function loadPreview(){frame.srcdoc=code.value;setStatus('Preview loaded. Check the animation before exporting.',0)}
-$('previewBtn').onclick=loadPreview;
-function setStatus(msg,p){status.childNodes[0].textContent=msg;bar.style.width=Math.max(0,Math.min(100,p||0))+'%'}
-const wait=ms=>new Promise(r=>setTimeout(r,ms));
-async function canvasFrame(doc,w,h){
-  const target=doc.documentElement;
-  const c=await window.html2canvas(target,{backgroundColor:null,scale:Math.min(w/Math.max(1,target.scrollWidth),h/Math.max(1,target.scrollHeight)),width:target.scrollWidth,height:target.scrollHeight,windowWidth:target.scrollWidth,windowHeight:target.scrollHeight,logging:false,useCORS:true});
-  const out=document.createElement('canvas');out.width=w;out.height=h;
-  const ctx=out.getContext('2d');ctx.fillStyle='#000';ctx.fillRect(0,0,w,h);
-  const scale=Math.min(w/c.width,h/c.height),dw=c.width*scale,dh=c.height*scale;
-  ctx.drawImage(c,(w-dw)/2,(h-dh)/2,dw,dh);return out;
+import {FFmpeg} from 'https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/esm/index.js';
+import {toBlobURL} from 'https://cdn.jsdelivr.net/npm/@ffmpeg/util@0.12.2/dist/esm/index.js';
+const $=id=>document.getElementById(id),canvas=$('stage'),ctx=canvas.getContext('2d'),voice=$('voice'),status=$('status'),prog=$('progress');
+const D=46.44;
+const map=new Image(),s1=new Image(),s2=new Image();
+map.src='map.webp';s1.src='characters-1.webp';s2.src='characters-2.webp';
+let playing=false,raf=0,lastSfx=-1,audioCtx=null,sfxGain=null;
+const scenes=[
+{t:0,e:5.8,k:'HEY UNDERDOGS!',sub:'TEAM KE LIYE SPONSOR DHUND RAHE HO?',tag:'YOUR CHANCE STARTS HERE'},
+{t:5.8,e:13.6,k:'₹0 ENTRY FEE',sub:'SPONSORSHIP CONSIDERATION KA MAUKA',tag:'TALENT DESERVES A CHANCE'},
+{t:13.6,e:21.8,k:'₹5K WINTER SERIES',sub:'RUSH PROTOCOLS ESPORTS',tag:'PARTICIPATION BILKUL FREE'},
+{t:21.8,e:27.8,k:'2 × ₹500',sub:'WW TOURNAMENTS',tag:'PERFORMANCE MATTERS'},
+{t:27.8,e:34.8,k:'TOP 3 TEAMS',sub:'INVITED TO ₹4K SEMI-FINALS',tag:'EARN YOUR PLACE'},
+{t:34.8,e:37.5,k:'SPONSORSHIP',sub:'CONSIDERATION OPPORTUNITY',tag:'SHOW YOUR TALENT'},
+{t:37.5,e:46.44,k:'COMMENT “SPONSOR”',sub:'FOLLOW • DETAILS IN DM',tag:'JOIN DISCORD + WHATSAPP VIA BIO'}
+];
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function ease(v){v=clamp(v,0,1);return 1-Math.pow(1-v,3)}
+function sceneAt(t){return scenes.findIndex(s=>t>=s.t&&t<s.e) <0?scenes.length-1:scenes.findIndex(s=>t>=s.t&&t<s.e)}
+function sfx(time){if(!audioCtx)return;const now=audioCtx.currentTime;let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.setValueAtTime(520,now);o.frequency.exponentialRampToValueAtTime(95,now+.24);g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(.13,now+.018);g.gain.exponentialRampToValueAtTime(.0001,now+.3);o.connect(g);g.connect(sfxGain);o.start(now);o.stop(now+.31)}
+function rounded(x,y,w,h,r,fill,stroke){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=3;ctx.stroke()}}
+function drawChar(index,x,y,w,h,alpha=1,scale=1){let img=index<6?s1:s2,idx=index%6,cw=img.width/3,ch=img.height/2,sx=(idx%3)*cw,sy=Math.floor(idx/3)*ch;ctx.save();ctx.globalAlpha=alpha;ctx.translate(x+w/2,y+h/2);ctx.scale(scale,scale);ctx.translate(-w/2,-h/2);ctx.shadowColor='#9b72ff';ctx.shadowBlur=26;ctx.drawImage(img,sx,sy,cw,ch,0,0,w,h);ctx.restore()}
+function draw(t){
+ const W=canvas.width,H=canvas.height,si=sceneAt(t),sc=scenes[si],local=t-sc.t,span=sc.e-sc.t;
+ ctx.clearRect(0,0,W,H);
+ // map backdrop, subtle drift and dark cinematic wash
+ if(map.complete&&map.naturalWidth){ctx.save();let z=1.06+Math.sin(t*.28)*.018;ctx.translate(W/2,H/2);ctx.scale(z,z);ctx.translate(-W/2,-H/2);ctx.drawImage(map,-90+Math.sin(t*.12)*24,220,W+180,W+180);ctx.restore()}
+ ctx.fillStyle='rgba(5,7,16,.68)';ctx.fillRect(0,0,W,H);
+ // moving scan beams and floating particles
+ for(let i=0;i<28;i++){let x=(i*173+t*28)%W,y=(i*317+t*43)%H;ctx.fillStyle=`rgba(181,143,255,${.12+.12*Math.sin(t*2+i)})`;ctx.beginPath();ctx.arc(x,y,2+(i%3),0,Math.PI*2);ctx.fill()}
+ // map route
+ ctx.save();ctx.strokeStyle='rgba(148,245,218,.8)';ctx.lineWidth=7;ctx.shadowColor='#83f4d1';ctx.shadowBlur=22;ctx.beginPath();for(let i=0;i<9;i++){let x=W*(.12+.1*i),y=H*(.24+.11*Math.sin(i*.8+t*.12));if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}ctx.stroke();let mx=W*(.12+((t*0.08)%0.8));let my=H*(.24+.11*Math.sin((mx/W*8)*.8+t*.12));ctx.fillStyle='#b8ffe8';ctx.beginPath();ctx.arc(mx,my,13,0,Math.PI*2);ctx.fill();ctx.restore();
+ // top brand ribbon
+ rounded(70,78,W-140,78,22,'rgba(8,10,22,.72)','rgba(174,137,255,.45)');
+ ctx.fillStyle='#c7a8ff';ctx.font='800 25px system-ui';ctx.textAlign='center';ctx.fillText('RUSH PROTOCOLS ESPORTS',W/2,127);
+ // characters change per scene
+ if(si<=1||si===5){for(let j=0;j<4;j++){let idx=(j+Math.floor(t/2))%12,ww=245,hh=330,x=35+j*260,y=520+Math.sin(t*2+j)*24;drawChar(idx,x,y,ww,hh,.9,.9+0.06*Math.sin(t*2+j))}}
+ else if(si===2||si===3){for(let j=0;j<6;j++){let idx=(j+si*2)%12,ww=255,hh=350,x=40+(j%3)*340,y=430+Math.floor(j/3)*380+Math.sin(t*2+j)*14;drawChar(idx,x,y,ww,hh,.94,.88+ease(local/1.1)*.12)}}
+ else {for(let j=0;j<3;j++){let idx=(j+6)%12,ww=290,hh=390,x=65+j*345,y=475+Math.sin(t*2+j)*20;drawChar(idx,x,y,ww,hh,.95,1)}}
+ // lower title panel
+ let enter=ease(local/0.48),y=1180+(1-enter)*140;
+ ctx.save();ctx.shadowColor='#9e6cff';ctx.shadowBlur=38;rounded(48,y,W-96,500,34,'rgba(9,10,22,.88)','rgba(177,137,255,.85)');ctx.restore();
+ ctx.textAlign='center';ctx.fillStyle='#c5a8ff';ctx.font='800 27px system-ui';ctx.fillText('THE UNDERDOG OPPORTUNITY',W/2,y+75);
+ ctx.save();ctx.translate(W/2,y+190);ctx.scale(.92+.08*enter, .92+.08*enter);ctx.fillStyle='#fff';ctx.shadowColor='#a77aff';ctx.shadowBlur=30;ctx.font=`1000 ${sc.k.length>18?52:70}px system-ui`;ctx.fillText(sc.k,W/2*0,0);ctx.restore();
+ ctx.fillStyle='#e4def2';ctx.font='800 34px system-ui';wrapText(sc.sub,W/2,y+270,W-160,45);
+ ctx.fillStyle='#8ef0d2';ctx.font='800 26px system-ui';ctx.fillText(sc.tag,W/2,y+420);
+ // footer progress line
+ ctx.fillStyle='rgba(255,255,255,.2)';ctx.fillRect(60,H-95,W-120,6);ctx.fillStyle='#a77aff';ctx.fillRect(60,H-95,(W-120)*t/D,6);
+ ctx.fillStyle='#d4cce5';ctx.font='22px system-ui';ctx.fillText('FREE ENTRY  •  ₹5,000 SERIES',W/2,H-48);
 }
-$('exportBtn').onclick=async()=>{
-  const html=code.value.trim();if(!html){setStatus('Paste HTML code first.',0);return}
-  const [w,h]=$('resolution').value.split('x').map(Number),fps=Number($('fps').value),duration=Math.max(1,Math.min(30,Number($('duration').value)||8));
-  const format=$('format').value,btn=$('exportBtn');btn.disabled=true;
-  try{
-    if(!frame.srcdoc)loadPreview();
-    await wait(500);
-    const doc=frame.contentDocument;if(!doc)throw Error('Preview could not be accessed. Reload the preview and try again.');
-    const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
-    const ctx=canvas.getContext('2d');const stream=canvas.captureStream(fps);
-    const mime=MediaRecorder.isTypeSupported('video/webm;codecs=vp9')?'video/webm;codecs=vp9':'video/webm';
-    const recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:8000000});
-    const chunks=[];recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
-    const stopped=new Promise(resolve=>recorder.onstop=resolve);recorder.start();
-    const total=Math.ceil(duration*fps),start=performance.now();
-    for(let i=0;i<total;i++){
-      const shot=await canvasFrame(doc,w,h);ctx.clearRect(0,0,w,h);ctx.drawImage(shot,0,0,w,h);
-      setStatus(`Rendering frames: ${i+1}/${total}`,(i+1)/total*75);
-      const target=start+(i+1)*1000/fps;await wait(Math.max(0,target-performance.now()));
-    }
-    recorder.stop();await stopped;stream.getTracks().forEach(t=>t.stop());
-    const webm=new Blob(chunks,{type:'video/webm'});
-    let finalBlob=webm,ext='webm';
-    if(format==='mp4'){
-      setStatus('Loading MP4 encoder. Keep this tab open…',78);
-      const ffmpeg=new FFmpeg();
-      ffmpeg.on('progress',({progress})=>setStatus('Converting to MP4…',80+Math.round((progress||0)*19)));
-      const core='https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/umd';
-      await ffmpeg.load({coreURL:await toBlobURL(core+'/ffmpeg-core.js','text/javascript'),wasmURL:await toBlobURL(core+'/ffmpeg-core.wasm','application/wasm')});
-      await ffmpeg.writeFile('input.webm',new Uint8Array(await webm.arrayBuffer()));
-      await ffmpeg.exec(['-i','input.webm','-c:v','libx264','-preset','ultrafast','-pix_fmt','yuv420p','-movflags','+faststart','output.mp4']);
-      const data=await ffmpeg.readFile('output.mp4');finalBlob=new Blob([data.buffer],{type:'video/mp4'});ext='mp4';await ffmpeg.terminate();
-    }
-    const url=URL.createObjectURL(finalBlob),a=document.createElement('a');a.href=url;a.download=`rush-render-${Date.now()}.${ext}`;a.click();
-    setStatus(`Done! Your ${ext.toUpperCase()} download has started.`,100);setTimeout(()=>URL.revokeObjectURL(url),60000);
-  }catch(e){console.error(e);setStatus('Export failed: '+(e?.message||String(e))+' Try a shorter duration or 720p.',0)}
-  finally{btn.disabled=false}
-};
-loadPreview();
-</script>
-</body></html>
+function wrapText(text,x,y,maxWidth,lineH){let words=text.split(' '),line='',lines=[];for(let word of words){let test=line?line+' '+word:word;if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=word}else line=test}if(line)lines.push(line);lines.forEach((l,i)=>ctx.fillText(l,x,y+i*lineH))}
+function tick(){if(!playing)return;let t=voice.currentTime;if(t>=D){stop();return}let si=sceneAt(t);if(si!==lastSfx){if(lastSfx!==-1)sfx(t);lastSfx=si}draw(t);prog.style.width=(t/D*100)+'%';status.firstChild.textContent=`Preview playing · ${t.toFixed(1)} / ${D.toFixed(1)} sec`;raf=requestAnimationFrame(tick)}
+function stop(){playing=false;cancelAnimationFrame(raf);voice.pause();voice.currentTime=0;lastSfx=-1;draw(0);$('play').disabled=false}
+async function start(){stop();await voice.play();playing=true;$('play').disabled=true;tick()}
+$('play').onclick=async()=>{audioCtx=audioCtx||new AudioContext();await audioCtx.resume();sfxGain=audioCtx.createGain();sfxGain.gain.value=.7;sfxGain.connect(audioCtx.destination);start()};
+$('stop').onclick=stop;
+function resizeCanvas(){let n=Number($('res').value);canvas.width=n;canvas.height=n*16/9;draw(voice.currentTime||0)}
+$('res').onchange=resizeCanvas;
+async function exportVideo(){
+ const btn=$('export');btn.disabled=true;
+ try{
+  stop();audioCtx=audioCtx||new AudioContext();await audioCtx.resume();sfxGain=audioCtx.createGain();sfxGain.gain.value=.7;
+  const audioDest=audioCtx.createMediaStreamDestination();sfxGain.connect(audioDest);
+  const source=audioCtx.createMediaElementSource(voice);const voiceGain=audioCtx.createGain();voiceGain.gain.value=1;source.connect(voiceGain);voiceGain.connect(audioDest);voiceGain.connect(audioCtx.destination);
+  const fps=Number($('fps').value),stream=canvas.captureStream(fps),tracks=[...stream.getVideoTracks()];
+  if($('audioOn').value==='yes')tracks.push(...audioDest.stream.getAudioTracks());
+  const combined=new MediaStream(tracks),mime=MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus')?'video/webm;codecs=vp9,opus':'video/webm';
+  const rec=new MediaRecorder(combined,{mimeType:mime,videoBitsPerSecond:9000000,audioBitsPerSecond:192000}),chunks=[];
+  rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  const done=new Promise(resolve=>rec.onstop=resolve);
+  const n=Number($('res').value);canvas.width=n;canvas.height=n*16/9;draw(0);
+  rec.start(500);voice.currentTime=0;await voice.play();playing=true;lastSfx=-1;
+  const startAt=performance.now();let frame=0;
+  await new Promise(resolve=>{
+    const render=()=>{if(!playing)return resolve();let t=voice.currentTime;draw(t);let si=sceneAt(t);if(si!==lastSfx){if(lastSfx!==-1)sfx(t);lastSfx=si}
+      frame++;prog.style.width=(t/D*85)+'%';status.firstChild.textContent=`Recording animation + voiceover · ${t.toFixed(1)} / ${D.toFixed(1)} sec`;
+      if(t>=D||voice.ended){playing=false;resolve()}else requestAnimationFrame(render)};
+    requestAnimationFrame(render);
+  });
+  voice.pause();rec.stop();await done;combined.getTracks().forEach(t=>t.stop());
+  let blob=new Blob(chunks,{type:'video/webm'}),ext='webm';
+  if($('format').value==='mp4'){
+   status.firstChild.textContent='Loading MP4 encoder… keep this tab open.';
+   const ff=new FFmpeg(),core='https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/umd';
+   await ff.load({coreURL:await toBlobURL(core+'/ffmpeg-core.js','text/javascript'),wasmURL:await toBlobURL(core+'/ffmpeg-core.wasm','application/wasm')});
+   await ff.writeFile('in.webm',new Uint8Array(await blob.arrayBuffer()));
+   await ff.exec(['-i','in.webm','-c:v','libx264','-preset','ultrafast','-crf','23','-c:a','aac','-b:a','160k','-pix_fmt','yuv420p','-movflags','+faststart','out.mp4']);
+   const out=await ff.readFile('out.mp4');blob=new Blob([out.buffer],{type:'video/mp4'});ext='mp4';await ff.terminate();
+  }
+  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='rush-protocols-winter-series.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);
+  status.firstChild.textContent=`Done! ${ext.toUpperCase()} download started.`;prog.style.width='100%';
+ }catch(e){console.error(e);status.firstChild.textContent='Export error: '+(e.message||e)+'. Try WebM, 720p, or a shorter recording.'}
+ finally{btn.disabled=false;playing=false;voice.pause();draw(0)}
+}
+$('export').onclick=exportVideo;
+Promise.all([map.decode().catch(()=>{}),s1.decode().catch(()=>{}),s2.decode().catch(()=>{})]).then(()=>draw(0));
+</script></body></html>
